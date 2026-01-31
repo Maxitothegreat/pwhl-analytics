@@ -12,13 +12,13 @@
       "gf": 25,
       "ga": 14,
       "pts": 24,
-      "xgf": 51.919799999999924,
-      "xga": 13.299999999999999,
-      "shots_for": 637,
-      "shots_against": 0,
+      "shots_for": 238,
+      "shots_against": 133,
       "rank": 1,
-      "xgp": 79.60741983262749,
-      "pdo": 93.92464678178965
+      "xgf": 24.99,
+      "xga": 13.965,
+      "xgp": 64.15094339622641,
+      "pdo": 99.97788589119858
     },
     {
       "id": "2",
@@ -32,13 +32,13 @@
       "gf": 38,
       "ga": 20,
       "pts": 21,
-      "xgf": 68.31369999999971,
-      "xga": 19.0,
-      "shots_for": 815,
-      "shots_against": 0,
+      "shots_for": 361,
+      "shots_against": 190,
       "rank": 2,
-      "xgp": 78.23938282308497,
-      "pdo": 94.66257668711656
+      "xgf": 37.905,
+      "xga": 19.95,
+      "xgp": 65.51724137931035,
+      "pdo": 100.0
     },
     {
       "id": "3",
@@ -52,13 +52,13 @@
       "gf": 26,
       "ga": 17,
       "pts": 21,
-      "xgf": 68.79119999999975,
-      "xga": 16.15,
-      "shots_for": 782,
-      "shots_against": 0,
+      "shots_for": 247,
+      "shots_against": 161,
       "rank": 3,
-      "xgp": 80.98684737206437,
-      "pdo": 93.32480818414322
+      "xgf": 25.935,
+      "xga": 16.905,
+      "xgp": 60.5392156862745,
+      "pdo": 99.96730957829357
     },
     {
       "id": "4",
@@ -72,13 +72,13 @@
       "gf": 29,
       "ga": 30,
       "pts": 21,
-      "xgf": 51.78799999999991,
-      "xga": 28.5,
-      "shots_for": 598,
-      "shots_against": 0,
+      "shots_for": 276,
+      "shots_against": 285,
       "rank": 4,
-      "xgp": 64.50278995615778,
-      "pdo": 94.84949832775919
+      "xgf": 28.98,
+      "xga": 29.924999999999997,
+      "xgp": 49.19786096256685,
+      "pdo": 99.98093058733791
     },
     {
       "id": "5",
@@ -92,13 +92,13 @@
       "gf": 24,
       "ga": 30,
       "pts": 12,
-      "xgf": 45.786299999999876,
-      "xga": 28.5,
-      "shots_for": 567,
-      "shots_against": 0,
+      "shots_for": 228,
+      "shots_against": 285,
       "rank": 5,
-      "xgp": 61.63491787853206,
-      "pdo": 94.23280423280424
+      "xgf": 23.939999999999998,
+      "xga": 29.924999999999997,
+      "xgp": 44.44444444444444,
+      "pdo": 100.0
     },
     {
       "id": "6",
@@ -112,13 +112,13 @@
       "gf": 19,
       "ga": 35,
       "pts": 12,
-      "xgf": 65.71649999999974,
-      "xga": 33.25,
-      "shots_for": 753,
-      "shots_against": 0,
+      "shots_for": 180,
+      "shots_against": 333,
       "rank": 6,
-      "xgp": 66.4027726553934,
-      "pdo": 92.52324037184594
+      "xgf": 18.9,
+      "xga": 34.964999999999996,
+      "xgp": 35.08771929824561,
+      "pdo": 100.04504504504504
     }
   ],
   "players": [
@@ -132,11 +132,11 @@
       "g": 10,
       "a": 6,
       "pts": 16,
+      "shots": 48,
       "xg": 5.0,
       "gmxg": 5.0,
       "shp": 20.8,
       "plusminus": 13,
-      "shots": 48,
       "ice_time": "250:40"
     },
     {
@@ -149,11 +149,11 @@
       "g": 7,
       "a": 9,
       "pts": 16,
+      "shots": 28,
       "xg": 2.9,
       "gmxg": 4.1,
       "shp": 25.0,
       "plusminus": 12,
-      "shots": 28,
       "ice_time": "266:50"
     },
     {
@@ -166,11 +166,11 @@
       "g": 3,
       "a": 13,
       "pts": 16,
+      "shots": 38,
       "xg": 4.0,
       "gmxg": -1.0,
       "shp": 7.9,
       "plusminus": 11,
-      "shots": 38,
       "ice_time": "255:51"
     },
     {
@@ -183,11 +183,11 @@
       "g": 8,
       "a": 7,
       "pts": 15,
+      "shots": 33,
       "xg": 3.5,
       "gmxg": 4.5,
       "shp": 24.2,
       "plusminus": 10,
-      "shots": 33,
       "ice_time": "256:52"
     },
     {
@@ -200,11 +200,11 @@
       "g": 8,
       "a": 7,
       "pts": 15,
+      "shots": 47,
       "xg": 4.9,
       "gmxg": 3.1,
       "shp": 17.0,
       "plusminus": 2,
-      "shots": 47,
       "ice_time": "305:29"
     },
     {
@@ -217,11 +217,11 @@
       "g": 8,
       "a": 6,
       "pts": 14,
+      "shots": 43,
       "xg": 4.5,
       "gmxg": 3.5,
       "shp": 18.6,
       "plusminus": 3,
-      "shots": 43,
       "ice_time": "294:36"
     },
     {
@@ -234,11 +234,11 @@
       "g": 7,
       "a": 7,
       "pts": 14,
+      "shots": 47,
       "xg": 4.9,
       "gmxg": 2.1,
       "shp": 14.9,
       "plusminus": 3,
-      "shots": 47,
       "ice_time": "300:57"
     },
     {
@@ -251,11 +251,11 @@
       "g": 11,
       "a": 1,
       "pts": 12,
+      "shots": 66,
       "xg": 6.9,
       "gmxg": 4.1,
       "shp": 16.7,
       "plusminus": 3,
-      "shots": 66,
       "ice_time": "318:27"
     },
     {
@@ -268,11 +268,11 @@
       "g": 6,
       "a": 6,
       "pts": 12,
+      "shots": 51,
       "xg": 5.4,
       "gmxg": 0.6,
       "shp": 11.8,
       "plusminus": 2,
-      "shots": 51,
       "ice_time": "254:13"
     },
     {
@@ -285,11 +285,11 @@
       "g": 5,
       "a": 7,
       "pts": 12,
+      "shots": 33,
       "xg": 3.5,
       "gmxg": 1.5,
       "shp": 15.2,
       "plusminus": 2,
-      "shots": 33,
       "ice_time": "285:02"
     },
     {
@@ -302,11 +302,11 @@
       "g": 6,
       "a": 5,
       "pts": 11,
+      "shots": 56,
       "xg": 5.9,
       "gmxg": 0.1,
       "shp": 10.7,
       "plusminus": -1,
-      "shots": 56,
       "ice_time": "268:28"
     },
     {
@@ -319,11 +319,11 @@
       "g": 5,
       "a": 6,
       "pts": 11,
+      "shots": 33,
       "xg": 3.5,
       "gmxg": 1.5,
       "shp": 15.2,
       "plusminus": -1,
-      "shots": 33,
       "ice_time": "375:45"
     },
     {
@@ -336,11 +336,11 @@
       "g": 4,
       "a": 7,
       "pts": 11,
+      "shots": 32,
       "xg": 3.4,
       "gmxg": 0.6,
       "shp": 12.5,
       "plusminus": -3,
-      "shots": 32,
       "ice_time": "317:47"
     },
     {
@@ -353,11 +353,11 @@
       "g": 5,
       "a": 5,
       "pts": 10,
+      "shots": 29,
       "xg": 3.0,
       "gmxg": 2.0,
       "shp": 17.2,
       "plusminus": -1,
-      "shots": 29,
       "ice_time": "234:41"
     },
     {
@@ -370,11 +370,11 @@
       "g": 3,
       "a": 7,
       "pts": 10,
+      "shots": 43,
       "xg": 4.5,
       "gmxg": -1.5,
       "shp": 7.0,
       "plusminus": -2,
-      "shots": 43,
       "ice_time": "285:06"
     },
     {
@@ -387,11 +387,11 @@
       "g": 2,
       "a": 8,
       "pts": 10,
+      "shots": 23,
       "xg": 2.4,
       "gmxg": -0.4,
       "shp": 8.7,
       "plusminus": 7,
-      "shots": 23,
       "ice_time": "296:03"
     },
     {
@@ -404,11 +404,11 @@
       "g": 1,
       "a": 9,
       "pts": 10,
+      "shots": 56,
       "xg": 5.9,
       "gmxg": -4.9,
       "shp": 1.8,
       "plusminus": -2,
-      "shots": 56,
       "ice_time": "301:13"
     },
     {
@@ -421,11 +421,11 @@
       "g": 6,
       "a": 3,
       "pts": 9,
+      "shots": 42,
       "xg": 4.4,
       "gmxg": 1.6,
       "shp": 14.3,
       "plusminus": -3,
-      "shots": 42,
       "ice_time": "248:11"
     },
     {
@@ -438,11 +438,11 @@
       "g": 5,
       "a": 4,
       "pts": 9,
+      "shots": 41,
       "xg": 4.3,
       "gmxg": 0.7,
       "shp": 12.2,
       "plusminus": -3,
-      "shots": 41,
       "ice_time": "284:56"
     },
     {
@@ -455,11 +455,11 @@
       "g": 4,
       "a": 5,
       "pts": 9,
+      "shots": 38,
       "xg": 4.0,
       "gmxg": 0.0,
       "shp": 10.5,
       "plusminus": -6,
-      "shots": 38,
       "ice_time": "251:12"
     }
   ],
@@ -474,9 +474,9 @@
       "l": 4,
       "gaa": 1.15,
       "svp": 0.954,
-      "sa": 325,
+      "sa": 324,
       "xga": 34.1,
-      "gsax": 20.3
+      "gsax": 19.2
     },
     {
       "rank": 2,
@@ -488,40 +488,12 @@
       "l": 2,
       "gaa": 1.35,
       "svp": 0.946,
-      "sa": 325,
+      "sa": 324,
       "xga": 34.1,
-      "gsax": 17.9
+      "gsax": 16.6
     },
     {
       "rank": 3,
-      "id": "228",
-      "name": "Kayle Osborne",
-      "team": "NY",
-      "gp": 15,
-      "w": 7,
-      "l": 6,
-      "gaa": 2.21,
-      "svp": 0.921,
-      "sa": 375,
-      "xga": 39.4,
-      "gsax": 8.8
-    },
-    {
-      "rank": 4,
-      "id": "22",
-      "name": "Nicole Hensley",
-      "team": "MIN",
-      "gp": 7,
-      "w": 5,
-      "l": 0,
-      "gaa": 1.55,
-      "svp": 0.946,
-      "sa": 175,
-      "xga": 18.4,
-      "gsax": 8.4
-    },
-    {
-      "rank": 5,
       "id": "222",
       "name": "Gwyneth Philips",
       "team": "OTT",
@@ -530,12 +502,12 @@
       "l": 6,
       "gaa": 2.28,
       "svp": 0.929,
-      "sa": 350,
-      "xga": 36.8,
-      "gsax": 7.3
+      "sa": 449,
+      "xga": 47.2,
+      "gsax": 15.3
     },
     {
-      "rank": 6,
+      "rank": 4,
       "id": "59",
       "name": "Emerance Maschmeyer",
       "team": "VAN",
@@ -544,9 +516,37 @@
       "l": 5,
       "gaa": 2.2,
       "svp": 0.93,
-      "sa": 275,
-      "xga": 28.9,
-      "gsax": 6.5
+      "sa": 345,
+      "xga": 36.3,
+      "gsax": 12.1
+    },
+    {
+      "rank": 5,
+      "id": "228",
+      "name": "Kayle Osborne",
+      "team": "NY",
+      "gp": 15,
+      "w": 7,
+      "l": 6,
+      "gaa": 2.21,
+      "svp": 0.921,
+      "sa": 419,
+      "xga": 44.1,
+      "gsax": 10.9
+    },
+    {
+      "rank": 6,
+      "id": "22",
+      "name": "Nicole Hensley",
+      "team": "MIN",
+      "gp": 7,
+      "w": 5,
+      "l": 0,
+      "gaa": 1.55,
+      "svp": 0.946,
+      "sa": 200,
+      "xga": 21.1,
+      "gsax": 10.2
     },
     {
       "rank": 7,
@@ -558,82 +558,12 @@
       "l": 5,
       "gaa": 2.39,
       "svp": 0.915,
-      "sa": 275,
-      "xga": 28.9,
-      "gsax": 4.6
+      "sa": 309,
+      "xga": 32.5,
+      "gsax": 6.2
     },
     {
       "rank": 8,
-      "id": "123",
-      "name": "Maddie Rooney",
-      "team": "MIN",
-      "gp": 8,
-      "w": 4,
-      "l": 3,
-      "gaa": 2.35,
-      "svp": 0.916,
-      "sa": 200,
-      "xga": 21.0,
-      "gsax": 3.6
-    },
-    {
-      "rank": 9,
-      "id": "64",
-      "name": "Kristen Campbell",
-      "team": "VAN",
-      "gp": 5,
-      "w": 2,
-      "l": 3,
-      "gaa": 2.21,
-      "svp": 0.917,
-      "sa": 125,
-      "xga": 13.1,
-      "gsax": 2.9
-    },
-    {
-      "rank": 10,
-      "id": "41",
-      "name": "Abbey Levy",
-      "team": "BOS",
-      "gp": 1,
-      "w": 1,
-      "l": 0,
-      "gaa": 1.0,
-      "svp": 0.963,
-      "sa": 25,
-      "xga": 2.6,
-      "gsax": 1.7
-    },
-    {
-      "rank": 11,
-      "id": "238",
-      "name": "Sanni Ahola",
-      "team": "OTT",
-      "gp": 2,
-      "w": 1,
-      "l": 1,
-      "gaa": 1.93,
-      "svp": 0.927,
-      "sa": 50,
-      "xga": 5.2,
-      "gsax": 1.7
-    },
-    {
-      "rank": 12,
-      "id": "85",
-      "name": "Elaine Chuli",
-      "team": "TOR",
-      "gp": 6,
-      "w": 3,
-      "l": 3,
-      "gaa": 2.66,
-      "svp": 0.903,
-      "sa": 150,
-      "xga": 15.8,
-      "gsax": 1.0
-    },
-    {
-      "rank": 13,
       "id": "250",
       "name": "Hannah Murphy",
       "team": "SEA",
@@ -642,9 +572,79 @@
       "l": 3,
       "gaa": 2.7,
       "svp": 0.922,
-      "sa": 150,
-      "xga": 15.8,
-      "gsax": 0.8
+      "sa": 207,
+      "xga": 21.8,
+      "gsax": 5.6
+    },
+    {
+      "rank": 9,
+      "id": "123",
+      "name": "Maddie Rooney",
+      "team": "MIN",
+      "gp": 8,
+      "w": 4,
+      "l": 3,
+      "gaa": 2.35,
+      "svp": 0.916,
+      "sa": 223,
+      "xga": 23.5,
+      "gsax": 4.7
+    },
+    {
+      "rank": 10,
+      "id": "64",
+      "name": "Kristen Campbell",
+      "team": "VAN",
+      "gp": 5,
+      "w": 2,
+      "l": 3,
+      "gaa": 2.21,
+      "svp": 0.917,
+      "sa": 133,
+      "xga": 14.0,
+      "gsax": 2.9
+    },
+    {
+      "rank": 11,
+      "id": "41",
+      "name": "Abbey Levy",
+      "team": "BOS",
+      "gp": 1,
+      "w": 1,
+      "l": 0,
+      "gaa": 1.0,
+      "svp": 0.963,
+      "sa": 27,
+      "xga": 2.8,
+      "gsax": 1.8
+    },
+    {
+      "rank": 12,
+      "id": "238",
+      "name": "Sanni Ahola",
+      "team": "OTT",
+      "gp": 2,
+      "w": 1,
+      "l": 1,
+      "gaa": 1.93,
+      "svp": 0.927,
+      "sa": 52,
+      "xga": 5.6,
+      "gsax": 1.7
+    },
+    {
+      "rank": 13,
+      "id": "85",
+      "name": "Elaine Chuli",
+      "team": "TOR",
+      "gp": 6,
+      "w": 3,
+      "l": 3,
+      "gaa": 2.66,
+      "svp": 0.903,
+      "sa": 164,
+      "xga": 17.3,
+      "gsax": 1.3
     },
     {
       "rank": 14,
@@ -656,9 +656,9 @@
       "l": 4,
       "gaa": 2.81,
       "svp": 0.899,
-      "sa": 200,
-      "xga": 21.0,
-      "gsax": 0.2
+      "sa": 222,
+      "xga": 23.4,
+      "gsax": 0.9
     },
     {
       "rank": 15,
@@ -670,9 +670,9 @@
       "l": 1,
       "gaa": 3.09,
       "svp": 0.88,
-      "sa": 50,
-      "xga": 5.2,
-      "gsax": -0.5
+      "sa": 51,
+      "xga": 5.4,
+      "gsax": -0.8
     },
     {
       "rank": 16,
@@ -684,11 +684,12 @@
       "l": 0,
       "gaa": 3.92,
       "svp": 0.81,
-      "sa": 25,
-      "xga": 2.6,
-      "gsax": -1.0
+      "sa": 20,
+      "xga": 2.2,
+      "gsax": -1.8
     }
   ],
   "generated_at": "2026-01-31",
-  "season": "2024-25"
+  "season": "2024-25",
+  "note": "xG estimates based on shot volume and league-average shooting percentage (10.5%). Detailed shot location data not available for current season."
 }
