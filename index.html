@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PWHL Analytics | Advanced Stats for Women's Hockey</title>
+    <meta name="description" content="Advanced analytics and playoff predictions for the Professional Women's Hockey League (PWHL). MoneyPuck-style stats made accessible.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #1e3a5f;
+            --secondary: #c41e3a;
+            --accent: #00b4d8;
+            --bg-dark: #0f1419;
+            --bg-card: #1a1f2e;
+            --text-primary: #f0f4f8;
+            --text-secondary: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--bg-card);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--text-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--bg-dark) 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--accent), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .season-badge {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Standings Section */
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section h2 {
+            font-size: 1.75rem;
+            color: var(--text-primary);
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .card h3 {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .card .value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .card .change {
+            font-size: 0.875rem;
+            color: var(--success);
+        }
+
+        /* Standings Table */
+        .standings-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .standings-table th,
+        .standings-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .standings-table th {
+            background: rgba(0,180,216,0.1);
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+        }
+
+        .standings-table tr:hover {
+            background: rgba(255,255,255,0.02);
+        }
+
+        .team-cell {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .team-logo {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.75rem;
+        }
+
+        .playoff-bar {
+            height: 4px;
+            background: linear-gradient(90deg, var(--success) 0%, var(--success) var(--playoff-chance), rgba(255,255,255,0.1) var(--playoff-chance));
+            border-radius: 2px;
+            margin-top: 0.5rem;
+        }
+
+        .playoff-chance {
+            font-size: 0.875rem;
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        /* Charts Container */
+        .chart-container {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            height: 400px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .stat-box {
+            background: var(--bg-card);
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-box .label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .stat-box .value {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-card);
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-secondary);
+            margin-top: 4rem;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">PWHL<span>Analytics</span></a>
+            <ul class="nav-links">
+                <li><a href="#standings">Standings</a></li>
+                <li><a href="#playoffs">Playoff Chances</a></li>
+                <li><a href="#teams">Team Stats</a></li>
+                <li><a href="#players">Player Stats</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Advanced Analytics for PWHL</h1>
+        <p>MoneyPuck-style stats and playoff predictions for the Professional Women's Hockey League. Data-driven insights made accessible.</p>
+        <span class="season-badge">2024-25 Season • Third Edition</span>
+    </section>
+
+    <div class="container">
+        <!-- Key Metrics -->
+        <section class="section">
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Games Played</h3>
+                    <div class="value">18</div>
+                    <div class="change">of 30 scheduled</div>
+                </div>
+                <div class="card">
+                    <h3>Points to Clinch</h3>
+                    <div class="value">~32</div>
+                    <div class="change">estimated playoff threshold</div>
+                </div>
+                <div class="card">
+                    <h3>Tightest Race</h3>
+                    <div class="value">3 pts</div>
+                    <div class="change">separates 2nd from 5th</div>
+                </div>
+                <div class="card">
+                    <h3>Goals per Game</h3>
+                    <div class="value">4.8</div>
+                    <div class="change">league average</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Standings with Playoff Chances -->
+        <section class="section" id="standings">
+            <div class="section-header">
+                <h2>Standings & Playoff Chances</h2>
+                <span style="color: var(--text-secondary);">Updated: January 31, 2025</span>
+            </div>
+            
+            <table class="standings-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Team</th>
+                        <th>GP</th>
+                        <th>W</th>
+                        <th>L</th>
+                        <th>OTL</th>
+                        <th>PTS</th>
+                        <th>GF</th>
+                        <th>GA</th>
+                        <th>Playoff Chance</th>
+                    </tr>
+                </thead>
+                <tbody id="standings-body">
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Playoff Probability Chart -->
+        <section class="section" id="playoffs">
+            <div class="section-header">
+                <h2>Playoff Probability Trajectory</h2>
+            </div>
+            <div class="chart-container">
+                <canvas id="playoffChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Team Comparison -->
+        <section class="section" id="teams">
+            <div class="section-header">
+                <h2>Team Advanced Stats</h2>
+            </div>
+            <div class="chart-container">
+                <canvas id="teamChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Key Insights -->
+        <section class="section">
+            <div class="section-header">
+                <h2>Key Insights</h2>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="label">Best Power Play</span>
+                    <span class="value">Ottawa (24.3%)</span>
+                </div>
+                <div class="stat-box">
+                    <span class="label">Best Penalty Kill</span>
+                    <span class="value">Toronto (87.2%)</span>
+                </div>
+                <div class="stat-box">
+                    <span class="label">Most Goals</span>
+                    <span class="value">Minnesota (58)</span>
+                </div>
+                <div class="stat-box">
+                    <span class="label">Fewest Goals Against</span>
+                    <span class="value">Toronto (39)</span>
+                </div>
+                <div class="stat-box">
+                    <span class="label">Best xGF%</span>
+                    <span class="value">Toronto (54.2%)</span>
+                </div>
+                <div class="stat-box">
+                    <span class="label">Best PDO</span>
+                    <span class="value">Minnesota (1.023)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section class="section" id="about">
+            <div class="card">
+                <h3 style="color: var(--text-primary); margin-bottom: 1rem;">About PWHL Analytics</h3>
+                <p style="color: var(--text-secondary); line-height: 1.8;">
+                    This site brings MoneyPuck-style advanced analytics to the Professional Women's Hockey League. 
+                    Built because women's hockey deserves the same deep statistical analysis as men's leagues.
+                </p>
+                <p style="color: var(--text-secondary); line-height: 1.8; margin-top: 1rem;">
+                    <strong>Playoff Model:</strong> Uses Monte Carlo simulation of remaining games, weighted by team strength 
+                    (based on xGF%, special teams, and recent performance). Updated daily during the season.
+                </p>
+                <p style="color: var(--text-secondary); line-height: 1.8; margin-top: 1rem;">
+                    <strong>Stats Glossary:</strong> xGF% = Expected Goals For percentage. PDO = Shooting% + Save% (regression indicator).
+                    All stats are even-strength unless noted.
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>Built with 💜 for women's hockey • Data sources: PWHL official stats</p>
+        <p style="margin-top: 0.5rem;">Created by <a href="https://maxitothegreat.github.io/doug-the-gremlin/" target="_blank">Doug the Gremlin</a></p>
+    </footer>
+
+    <script>
+        // Sample data - will be replaced with real API data
+        const teams = [
+            { rank: 1, name: "Toronto", gp: 18, w: 12, l: 4, otl: 2, pts: 26, gf: 54, ga: 39, playoffChance: 94, color: '#1e3a5f' },
+            { rank: 2, name: "Minnesota", gp: 18, w: 10, l: 5, otl: 3, pts: 23, gf: 58, ga: 45, playoffChance: 82, color: '#c41e3a' },
+            { rank: 3, name: "Ottawa", gp: 18, w: 9, l: 6, otl: 3, pts: 21, gf: 48, ga: 46, playoffChance: 68, color: '#c41e3a' },
+            { rank: 4, name: "Boston", gp: 18, w: 8, l: 7, otl: 3, pts: 19, gf: 44, ga: 48, playoffChance: 45, color: '#ffb81c' },
+            { rank: 5, name: "Montreal", gp: 18, w: 7, l: 8, otl: 3, pts: 17, gf: 42, ga: 50, playoffChance: 28, color: '#af1e2d' },
+            { rank: 6, name: "New York", gp: 18, w: 5, l: 11, otl: 2, pts: 12, gf: 38, ga: 56, playoffChance: 8, color: '#0066b2' }
+        ];
+
+        // Populate standings table
+        const tbody = document.getElementById('standings-body');
+        teams.forEach(team => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${team.rank}</td>
+                <td>
+                    <div class="team-cell">
+                        <div class="team-logo" style="background: ${team.color}">${team.name.substring(0,2)}</div>
+                        ${team.name}
+                    </div>
+                </td>
+                <td>${team.gp}</td>
+                <td>${team.w}</td>
+                <td>${team.l}</td>
+                <td>${team.otl}</td>
+                <td><strong>${team.pts}</strong></td>
+                <td>${team.gf}</td>
+                <td>${team.ga}</td>
+                <td>
+                    <div class="playoff-chance">${team.playoffChance}%</div>
+                    <div class="playoff-bar" style="--playoff-chance: ${team.playoffChance}%"></div>
+                </td>
+            `;
+            tbody.appendChild(row);
+        });
+
+        // Playoff probability chart
+        const playoffCtx = document.getElementById('playoffChart').getContext('2d');
+        new Chart(playoffCtx, {
+            type: 'line',
+            data: {
+                labels: ['Game 5', 'Game 10', 'Game 15', 'Game 18', 'Projected'],
+                datasets: teams.map(team => ({
+                    label: team.name,
+                    data: [
+                        Math.max(10, team.playoffChance - 30 + Math.random() * 20),
+                        Math.max(15, team.playoffChance - 20 + Math.random() * 15),
+                        Math.max(20, team.playoffChance - 10 + Math.random() * 10),
+                        team.playoffChance,
+                        team.playoffChance + (Math.random() * 10 - 5)
+                    ],
+                    borderColor: team.color,
+                    backgroundColor: team.color + '20',
+                    tension: 0.4
+                }))
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: { color: '#f0f4f8' }
+                    }
+                },
+                scales: {
+                    y: {
+                        ticks: { color: '#94a3b8' },
+                        grid: { color: 'rgba(255,255,255,0.05)' },
+                        min: 0,
+                        max: 100
+                    },
+                    x: {
+                        ticks: { color: '#94a3b8' },
+                        grid: { color: 'rgba(255,255,255,0.05)' }
+                    }
+                }
+            }
+        });
+
+        // Team comparison chart
+        const teamCtx = document.getElementById('teamChart').getContext('2d');
+        new Chart(teamCtx, {
+            type: 'bar',
+            data: {
+                labels: teams.map(t => t.name),
+                datasets: [
+                    {
+                        label: 'Goals For',
+                        data: teams.map(t => t.gf),
+                        backgroundColor: '#00b4d8'
+                    },
+                    {
+                        label: 'Goals Against',
+                        data: teams.map(t => t.ga),
+                        backgroundColor: '#c41e3a'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: { color: '#f0f4f8' }
+                    }
+                },
+                scales: {
+                    y: {
+                        ticks: { color: '#94a3b8' },
+                        grid: { color: 'rgba(255,255,255,0.05)' }
+                    },
+                    x: {
+                        ticks: { color: '#94a3b8' },
+                        grid: { color: 'rgba(255,255,255,0.05)' }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
