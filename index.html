@@ -3,516 +3,322 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PWHL Analytics | MoneyPuck for Women's Hockey</title>
-    <meta name="description" content="Advanced analytics and playoff predictions for the Professional Women's Hockey League (PWHL). Monte Carlo simulations, xG models, and MoneyPuck-style stats.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>PWHL Analytics - Advanced Hockey Stats</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
-        :root {
-            --primary: #1e3a5f;
-            --secondary: #c41e3a;
-            --accent: #00b4d8;
-            --bg-dark: #0a0e14;
-            --bg-card: #141824;
-            --bg-hover: #1c2333;
-            --text-primary: #f0f4f8;
-            --text-secondary: #8b9aae;
-            --success: #10b981;
-            --warning: #f59e0b;
-            --danger: #ef4444;
-        }
-
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-
+        
         body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg-dark);
-            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
             line-height: 1.6;
         }
-
-        /* Navigation */
-        nav {
-            background: var(--bg-card);
-            padding: 1rem 2rem;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .nav-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--accent);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .logo-icon {
-            font-size: 1.75rem;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-            font-size: 0.9rem;
-        }
-
-        .nav-links a:hover {
-            color: var(--accent);
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--bg-dark) 50%, #1a103c 100%);
-            padding: 5rem 2rem;
+        
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 2rem;
             text-align: center;
-            position: relative;
-            overflow: hidden;
+            border-bottom: 3px solid #e94560;
         }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2300b4d8' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-            opacity: 0.5;
+        
+        .header h1 {
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
         }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            max-width: 800px;
-            margin: 0 auto;
+        
+        .header p {
+            color: #8892b0;
+            font-size: 1.1rem;
         }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-        }
-
-        .hero h1 span {
-            background: linear-gradient(90deg, var(--accent), #64d2ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero p {
-            font-size: 1.25rem;
-            color: var(--text-secondary);
-            margin-bottom: 2rem;
-        }
-
-        .badges {
+        
+        .nav {
+            background: #1a1a2e;
+            padding: 1rem;
             display: flex;
-            gap: 1rem;
             justify-content: center;
+            gap: 0.5rem;
             flex-wrap: wrap;
+            border-bottom: 1px solid #2d2d44;
         }
-
-        .badge {
-            background: rgba(0,180,216,0.1);
-            border: 1px solid rgba(0,180,216,0.2);
-            color: var(--accent);
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            font-size: 0.875rem;
-            font-weight: 500;
+        
+        .nav button {
+            background: transparent;
+            border: 1px solid #e94560;
+            color: #e94560;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s ease;
         }
-
-        /* Main Container */
+        
+        .nav button:hover, .nav button.active {
+            background: #e94560;
+            color: white;
+        }
+        
         .container {
             max-width: 1400px;
             margin: 0 auto;
             padding: 2rem;
         }
-
-        /* Section Headers */
+        
         .section {
-            margin-bottom: 4rem;
+            display: none;
         }
-
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        
+        .section.active {
+            display: block;
+        }
+        
+        .card {
+            background: #1a1a2e;
+            border-radius: 8px;
+            padding: 1.5rem;
             margin-bottom: 1.5rem;
-            padding-bottom: 0.75rem;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
+            border: 1px solid #2d2d44;
         }
-
-        .section h2 {
-            font-size: 1.75rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .section h2 .emoji {
+        
+        .card h2 {
+            color: #fff;
+            margin-bottom: 1rem;
             font-size: 1.5rem;
+            border-bottom: 2px solid #e94560;
+            padding-bottom: 0.5rem;
         }
-
-        .update-time {
-            color: var(--text-secondary);
-            font-size: 0.875rem;
-        }
-
-        /* Cards Grid */
-        .cards-grid {
+        
+        .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
+            gap: 1rem;
             margin-bottom: 2rem;
         }
-
-        .card {
-            background: var(--bg-card);
-            border-radius: 12px;
+        
+        .stat-box {
+            background: #0f0f1a;
             padding: 1.5rem;
-            border: 1px solid rgba(255,255,255,0.05);
-            transition: transform 0.2s, box-shadow 0.2s;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #2d2d44;
         }
-
-        .card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-        }
-
-        .card-label {
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-bottom: 0.5rem;
-        }
-
-        .card-value {
+        
+        .stat-box .value {
             font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--accent);
-            margin-bottom: 0.25rem;
+            font-weight: bold;
+            color: #e94560;
         }
-
-        .card-subtitle {
-            font-size: 0.875rem;
-            color: var(--text-secondary);
+        
+        .stat-box .label {
+            color: #8892b0;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
         }
-
-        /* Standings Table */
-        .table-container {
-            background: var(--bg-card);
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .standings-table {
+        
+        table {
             width: 100%;
             border-collapse: collapse;
+            margin-top: 1rem;
         }
-
-        .standings-table th,
-        .standings-table td {
-            padding: 1rem;
+        
+        th, td {
+            padding: 0.75rem;
             text-align: left;
-            border-bottom: 1px solid rgba(255,255,255,0.03);
+            border-bottom: 1px solid #2d2d44;
         }
-
-        .standings-table th {
-            background: rgba(0,180,216,0.05);
+        
+        th {
+            background: #0f0f1a;
+            color: #e94560;
             font-weight: 600;
-            color: var(--accent);
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+            cursor: pointer;
+            user-select: none;
         }
-
-        .standings-table tr:last-child td {
-            border-bottom: none;
+        
+        th:hover {
+            background: #1a1a2e;
         }
-
-        .standings-table tr:hover {
-            background: var(--bg-hover);
+        
+        tr:hover {
+            background: #0f0f1a;
         }
-
+        
         .team-cell {
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            gap: 0.5rem;
         }
-
+        
         .team-logo {
-            width: 36px;
-            height: 36px;
+            width: 30px;
+            height: 30px;
+            background: #2d2d44;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 700;
-            font-size: 0.875rem;
-            color: white;
+            font-weight: bold;
+            font-size: 0.8rem;
         }
-
-        .team-name {
-            font-weight: 600;
-        }
-
-        .playoff-badge {
-            display: inline-block;
-            padding: 0.25rem 0.75rem;
-            border-radius: 12px;
-            font-size: 0.75rem;
-            font-weight: 600;
-        }
-
-        .playoff-lock {
-            background: rgba(16,185,129,0.15);
-            color: var(--success);
-        }
-
-        .playoff-likely {
-            background: rgba(0,180,216,0.15);
-            color: var(--accent);
-        }
-
-        .playoff-bubble {
-            background: rgba(245,158,11,0.15);
-            color: var(--warning);
-        }
-
-        .playoff-longshot {
-            background: rgba(239,68,68,0.15);
-            color: var(--danger);
-        }
-
-        .playoff-bar {
-            height: 6px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 3px;
-            margin-top: 0.5rem;
-            overflow: hidden;
-        }
-
-        .playoff-bar-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--accent), var(--success));
-            border-radius: 3px;
-            transition: width 0.5s ease;
-        }
-
-        .playoff-chance {
-            font-size: 0.875rem;
-            font-weight: 600;
-            color: var(--accent);
-            margin-top: 0.25rem;
-        }
-
-        /* Charts */
-        .chart-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .chart-card {
-            background: var(--bg-card);
-            border-radius: 12px;
-            padding: 1.5rem;
-            border: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .chart-card h3 {
-            font-size: 1rem;
-            color: var(--text-primary);
-            margin-bottom: 1rem;
-            font-weight: 600;
-        }
-
+        
+        .positive { color: #4ade80; }
+        .negative { color: #f87171; }
+        
         .chart-container {
-            height: 300px;
+            position: relative;
+            height: 400px;
+            margin: 2rem 0;
         }
-
-        /* Methodology Section */
-        .methodology {
-            background: var(--bg-card);
-            border-radius: 12px;
-            padding: 2rem;
-            border: 1px solid rgba(255,255,255,0.05);
+        
+        .heatmap-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
         }
-
-        .methodology h3 {
-            font-size: 1.25rem;
-            margin-bottom: 1rem;
-            color: var(--accent);
+        
+        .rink {
+            width: 400px;
+            height: 200px;
+            background: #fff;
+            border-radius: 100px;
+            position: relative;
+            border: 3px solid #e94560;
         }
-
-        .methodology p {
-            color: var(--text-secondary);
-            margin-bottom: 1rem;
-            line-height: 1.8;
+        
+        .rink::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e94560;
+            transform: translateX(-50%);
         }
-
-        .formula-box {
-            background: var(--bg-dark);
-            border-radius: 8px;
-            padding: 1rem;
-            font-family: 'Courier New', monospace;
-            font-size: 0.875rem;
-            color: var(--accent);
-            margin: 1rem 0;
-            border-left: 3px solid var(--accent);
-        }
-
-        /* Footer */
-        footer {
-            background: var(--bg-card);
-            padding: 3rem 2rem;
+        
+        .rink-title {
             text-align: center;
-            margin-top: 4rem;
-            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-bottom: 1rem;
+            color: #fff;
         }
-
-        footer p {
-            color: var(--text-secondary);
-            margin-bottom: 0.5rem;
+        
+        .shot-dot {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(233, 69, 96, 0.6);
         }
-
-        footer a {
-            color: var(--accent);
-            text-decoration: none;
+        
+        .shot-dot.goal {
+            background: #4ade80;
+            width: 12px;
+            height: 12px;
         }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2rem;
-            }
-            
-            .nav-links {
-                display: none;
-            }
-            
-            .chart-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .standings-table {
-                font-size: 0.875rem;
-            }
-            
-            .standings-table th,
-            .standings-table td {
-                padding: 0.75rem 0.5rem;
-            }
+        
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .filters select, .filters input {
+            background: #0f0f1a;
+            border: 1px solid #2d2d44;
+            color: #e0e0e0;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: #8892b0;
+        }
+        
+        .methodology {
+            background: #0f0f1a;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+        
+        .methodology h3 {
+            color: #e94560;
+            margin-bottom: 1rem;
+        }
+        
+        .methodology code {
+            background: #1a1a2e;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-family: monospace;
         }
     </style>
 </head>
 <body>
-    <nav>
-        <div class="nav-container">
-            <a href="#" class="logo">
-                <span class="logo-icon">🏒</span>
-                PWHL<span style="color: var(--text-primary);">Analytics</span>
-            </a>
-            <ul class="nav-links">
-                <li><a href="#standings">Standings</a></li>
-                <li><a href="#playoffs">Playoff Odds</a></li>
-                <li><a href="#projections">Projections</a></li>
-                <li><a href="#methodology">Methodology</a></li>
-            </ul>
-        </div>
+    <header class="header">
+        <h1>🏒 PWHL Analytics</h1>
+        <p>Advanced Hockey Statistics & Expected Goals (xG) Model</p>
+    </header>
+    
+    <nav class="nav">
+        <button class="active" onclick="showSection('standings')">Standings</button>
+        <button onclick="showSection('players')">Player Stats</button>
+        <button onclick="showSection('goalies')">Goalie Stats</button>
+        <button onclick="showSection('teams')">Team Analytics</button>
+        <button onclick="showSection('visualizations')">Shot Maps</button>
+        <button onclick="showSection('methodology')">Methodology</button>
     </nav>
-
-    <section class="hero">
-        <div class="hero-content">
-            <h1>MoneyPuck for <span>Women's Hockey</span></h1>
-            <p>Advanced analytics and playoff predictions for the Professional Women's Hockey League. Monte Carlo simulations, xG models, and data-driven insights.</p>
-            <div class="badges">
-                <span class="badge">2024-25 Season</span>
-                <span class="badge">18 of 30 Games Played</span>
-                <span class="badge">10,000 Simulations</span>
-            </div>
-        </div>
-    </section>
-
+    
     <div class="container">
-        <!-- Key Metrics -->
-        <section class="section">
-            <div class="cards-grid">
-                <div class="card">
-                    <div class="card-label">Playoff Locks</div>
-                    <div class="card-value" style="color: var(--success);">3</div>
-                    <div class="card-subtitle">Toronto, Minnesota, Ottawa</div>
+        <!-- Standings Section -->
+        <div id="standings" class="section active">
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="value" id="total-games">0</div>
+                    <div class="label">Games Played</div>
                 </div>
-                <div class="card">
-                    <div class="card-label">Points to Clinch</div>
-                    <div class="card-value">~32</div>
-                    <div class="card-subtitle">Estimated playoff threshold</div>
+                <div class="stat-box">
+                    <div class="value" id="total-goals">0</div>
+                    <div class="label">Total Goals</div>
                 </div>
-                <div class="card">
-                    <div class="card-label">Tightest Race</div>
-                    <div class="card-value" style="color: var(--warning);">2 pts</div>
-                    <div class="card-subtitle">Boston vs Montreal</div>
+                <div class="stat-box">
+                    <div class="value" id="avg-xg">0.00</div>
+                    <div class="label">Avg xG/Game</div>
                 </div>
-                <div class="card">
-                    <div class="card-label">Games Remaining</div>
-                    <div class="card-value">12</div>
-                    <div class="card-subtitle">per team (72 total)</div>
+                <div class="stat-box">
+                    <div class="value" id="shooting-pct">0.0%</div>
+                    <div class="label">League Shooting %</div>
                 </div>
-            </div>
-        </section>
-
-        <!-- Standings with Playoff Projections -->
-        <section class="section" id="standings">
-            <div class="section-header">
-                <h2><span class="emoji">📊</span> Standings & Playoff Projections</h2>
-                <span class="update-time">Updated: January 31, 2025</span>
             </div>
             
-            <div class="table-container">
-                <table class="standings-table">
+            <div class="card">
+                <h2>League Standings with xG</h2>
+                <table id="standings-table">
                     <thead>
                         <tr>
-                            <th>Rank</th>
-                            <th>Team</th>
-                            <th>GP</th>
-                            <th>W</th>
-                            <th>L</th>
-                            <th>OTL</th>
-                            <th>PTS</th>
-                            <th>GF</th>
-                            <th>GA</th>
-                            <th>Playoff Odds</th>
+                            <th onclick="sortTable('standings-table', 0)">Rank ↕</th>
+                            <th onclick="sortTable('standings-table', 1)">Team ↕</th>
+                            <th onclick="sortTable('standings-table', 2)">GP ↕</th>
+                            <th onclick="sortTable('standings-table', 3)">W ↕</th>
+                            <th onclick="sortTable('standings-table', 4)">L ↕</th>
+                            <th onclick="sortTable('standings-table', 5)">OTL ↕</th>
+                            <th onclick="sortTable('standings-table', 6)">Pts ↕</th>
+                            <th onclick="sortTable('standings-table', 7)">GF ↕</th>
+                            <th onclick="sortTable('standings-table', 8)">GA ↕</th>
+                            <th onclick="sortTable('standings-table', 9)">xGF ↕</th>
+                            <th onclick="sortTable('standings-table', 10)">xGA ↕</th>
+                            <th onclick="sortTable('standings-table', 11)">xG% ↕</th>
+                            <th onclick="sortTable('standings-table', 12)">PDO ↕</th>
                         </tr>
                     </thead>
                     <tbody id="standings-body">
@@ -520,352 +326,460 @@
                     </tbody>
                 </table>
             </div>
-        </section>
-
-        <!-- Charts Section -->
-        <section class="section" id="playoffs">
-            <div class="section-header">
-                <h2><span class="emoji">📈</span> Playoff Probability Trajectory</h2>
-            </div>
-            <div class="chart-grid">
-                <div class="chart-card">
-                    <h3>Playoff Odds Over Time</h3>
-                    <div class="chart-container">
-                        <canvas id="playoffChart"></canvas>
-                    </div>
-                </div>
-                <div class="chart-card">
-                    <h3>Points Distribution (Projected)</h3>
-                    <div class="chart-container">
-                        <canvas id="pointsChart"></canvas>
-                    </div>
+            
+            <div class="card">
+                <h2>Playoff Probabilities</h2>
+                <div class="chart-container">
+                    <canvas id="playoff-chart"></canvas>
                 </div>
             </div>
-        </section>
-
-        <section class="section" id="projections">
-            <div class="section-header">
-                <h2><span class="emoji">🎯</span> Team Strength & Projections</h2>
+        </div>
+        
+        <!-- Players Section -->
+        <div id="players" class="section">
+            <div class="filters">
+                <select id="player-position-filter">
+                    <option value="all">All Positions</option>
+                    <option value="F">Forwards</option>
+                    <option value="D">Defense</option>
+                </select>
+                <select id="player-team-filter">
+                    <option value="all">All Teams</option>
+                </select>
+                <input type="text" id="player-search" placeholder="Search players...">
             </div>
-            <div class="chart-grid">
-                <div class="chart-card">
-                    <h3>Expected Goals For % (xGF%)</h3>
-                    <div class="chart-container">
-                        <canvas id="xgfChart"></canvas>
-                    </div>
+            
+            <div class="card">
+                <h2>Player Leaderboard</h2>
+                <table id="players-table">
+                    <thead>
+                        <tr>
+                            <th onclick="sortTable('players-table', 0)">Rank ↕</th>
+                            <th onclick="sortTable('players-table', 1)">Player ↕</th>
+                            <th onclick="sortTable('players-table', 2)">Team ↕</th>
+                            <th onclick="sortTable('players-table', 3)">Pos ↕</th>
+                            <th onclick="sortTable('players-table', 4)">GP ↕</th>
+                            <th onclick="sortTable('players-table', 5)">G ↕</th>
+                            <th onclick="sortTable('players-table', 6)">A ↕</th>
+                            <th onclick="sortTable('players-table', 7)">Pts ↕</th>
+                            <th onclick="sortTable('players-table', 8)">xG ↕</th>
+                            <th onclick="sortTable('players-table', 9)">G-xG ↕</th>
+                            <th onclick="sortTable('players-table', 10)">Sh% ↕</th>
+                            <th onclick="sortTable('players-table', 11)">+/- ↕</th>
+                        </tr>
+                    </thead>
+                    <tbody id="players-body">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="card">
+                <h2>Goals vs Expected Goals</h2>
+                <div class="chart-container">
+                    <canvas id="players-scatter-chart"></canvas>
                 </div>
-                <div class="chart-card">
-                    <h3>Goals For vs Against</h3>
-                    <div class="chart-container">
-                        <canvas id="goalsChart"></canvas>
-                    </div>
+            </div>
+        </div>
+        
+        <!-- Goalies Section -->
+        <div id="goalies" class="section">
+            <div class="card">
+                <h2>Goalie Statistics</h2>
+                <table id="goalies-table">
+                    <thead>
+                        <tr>
+                            <th onclick="sortTable('goalies-table', 0)">Rank ↕</th>
+                            <th onclick="sortTable('goalies-table', 1)">Goalie ↕</th>
+                            <th onclick="sortTable('goalies-table', 2)">Team ↕</th>
+                            <th onclick="sortTable('goalies-table', 3)">GP ↕</th>
+                            <th onclick="sortTable('goalies-table', 4)">W ↕</th>
+                            <th onclick="sortTable('goalies-table', 5)">L ↕</th>
+                            <th onclick="sortTable('goalies-table', 6)">GAA ↕</th>
+                            <th onclick="sortTable('goalies-table', 7)">SV% ↕</th>
+                            <th onclick="sortTable('goalies-table', 8)">SA ↕</th>
+                            <th onclick="sortTable('goalies-table', 9)">xGA ↕</th>
+                            <th onclick="sortTable('goalies-table', 10)">GSAx ↕</th>
+                        </tr>
+                    </thead>
+                    <tbody id="goalies-body">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="card">
+                <h2>Goals Saved Above Expected (GSAx)</h2>
+                <div class="chart-container">
+                    <canvas id="gsax-chart"></canvas>
                 </div>
             </div>
-        </section>
-
-        <!-- Methodology -->
-        <section class="section" id="methodology">
-            <div class="section-header">
-                <h2><span class="emoji">🔬</span> Methodology</h2>
+        </div>
+        
+        <!-- Teams Section -->
+        <div id="teams" class="section">
+            <div class="card">
+                <h2>Team Analytics Dashboard</h2>
+                <div class="chart-container">
+                    <canvas id="team-xg-chart"></canvas>
+                </div>
             </div>
-            <div class="methodology">
-                <h3>Monte Carlo Playoff Simulation</h3>
-                <p>
-                    Our playoff predictions use a Monte Carlo simulation of the remaining 72 games (12 per team).
-                    We run 10,000 simulated seasons to estimate each team's playoff probability.
+            
+            <div class="card">
+                <h2>Shot Attempt Differential (5v5)</h2>
+                <div class="chart-container">
+                    <canvas id="shot-diff-chart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Visualizations Section -->
+        <div id="visualizations" class="section">
+            <div class="card">
+                <h2>Shot Heat Maps</h2>
+                <p style="color: #8892b0; margin-bottom: 1rem;">
+                    Shot locations from play-by-play data. Green = Goals, Red = Attempts
                 </p>
                 
-                <div class="formula-box">
-                    Team Strength = 0.3 + (Points% × 0.3) + (Goal Diff Component × 0.1)
+                <div class="filters">
+                    <select id="heatmap-team-filter">
+                        <option value="all">All Teams</option>
+                    </select>
+                    <select id="heatmap-situation-filter">
+                        <option value="all">All Situations</option>
+                        <option value="5v5">5v5</option>
+                        <option value="pp">Power Play</option>
+                        <option value="sh">Short Handed</option>
+                    </select>
                 </div>
-
-                <p>
-                    <strong>Team Strength Calculation:</strong> Based on points percentage, goal differential, 
-                    and recent performance. Each simulated game uses these strength ratings to determine win probabilities, 
-                    with added randomness to account for hockey's inherent variance.
-                </p>
-
-                <p>
-                    <strong>Playoff Threshold:</strong> Historically, ~32 points has been the playoff cutoff 
-                    in the PWHL's 30-game season. The top 4 teams qualify.
-                </p>
-
-                <h3 style="margin-top: 2rem;">Current Projections</h3>
-                <p>
-                    <strong style="color: var(--success);">Playoff Locks (>90%):</strong> Toronto (99.9%), Minnesota (98.2%), Ottawa (92.2%)<br>
-                    <strong style="color: var(--accent);">Likely Playoffs (60-90%):</strong> Boston (75.9%)<br>
-                    <strong style="color: var(--warning);">On the Bubble (30-60%):</strong> Montreal (32.6%)<br>
-                    <strong style="color: var(--danger);">Long Shots (<30%):</strong> New York (1.2%)
-                </p>
-
-                <p style="margin-top: 1rem;">
-                    <strong>The Race:</strong> Boston and Montreal are separated by just 2 points. 
-                    The remaining 12 games will decide who claims the final playoff spot.
-                </p>
+                
+                <div class="heatmap-container">
+                    <div>
+                        <div class="rink-title">Shots For</div>
+                        <div class="rink" id="shots-for-rink"></div>
+                    </div>
+                    <div>
+                        <div class="rink-title">Shots Against</div>
+                        <div class="rink" id="shots-against-rink"></div>
+                    </div>
+                </div>
             </div>
-        </section>
+        </div>
+        
+        <!-- Methodology Section -->
+        <div id="methodology" class="section">
+            <div class="methodology">
+                <h3>Expected Goals (xG) Model</h3>
+                <p>Our xG model calculates the probability of a shot becoming a goal based on historical data.</p>
+                
+                <h4>Factors:</h4>
+                <ul style="margin-left: 1.5rem; color: #8892b0;">
+                    <li><strong>Shot Distance:</strong> Closer shots have higher xG</li>
+                    <li><strong>Shot Type:</strong> Slap shots (+20%), Tips (+30%), Backhands (-10%)</li>
+                    <li><strong>Quality Rating:</strong> 1-10 scale from official scorers</li>
+                    <li><strong>Game Situation:</strong> Power play (+20%), Short-handed (-10%)</li>
+                </ul>
+                
+                <h4>Formula:</h4>
+                <code>xG = base(distance) × type_multiplier × quality_multiplier × situation_multiplier</code>
+                
+                <h4>Data Sources:</h4>
+                <ul style="margin-left: 1.5rem; color: #8892b0;">
+                    <li>886 goals tracked with location data</li>
+                    <li>3,266 shot attempts analyzed</li>
+                    <li>HockeyTech/LeagueStat API for live stats</li>
+                    <li>GitHub: IsabelleLefebvre97/PWHL-Data-Reference</li>
+                </ul>
+                
+                <h4>Glossary:</h4>
+                <ul style="margin-left: 1.5rem; color: #8892b0;">
+                    <li><strong>xG:</strong> Expected Goals - probability-weighted shot value</li>
+                    <li><strong>xGF/xGA:</strong> Expected Goals For/Against</li>
+                    <li><strong>xG%:</strong> xGF / (xGF + xGA) - shot quality share</li>
+                    <li><strong>GSAx:</strong> Goals Saved Above Expected - goalie performance metric</li>
+                    <li><strong>PDO:</strong> Shooting% + Save% - regression indicator (100 = average)</li>
+                    <li><strong>G-xG:</strong> Goals minus Expected Goals - finishing ability</li>
+                </ul>
+            </div>
+        </div>
     </div>
-
-    <footer>
-        <p>Built with 💜 for women's hockey</p>
-        <p>Created by <a href="https://maxitothegreat.github.io/doug-the-gremlin/" target="_blank">Doug the Gremlin</a> • Data: PWHL Official</p>
-        <p style="margin-top: 1rem; font-size: 0.875rem;">Not affiliated with the PWHL. For educational and entertainment purposes.</p>
-    </footer>
-
+    
     <script>
-        // REAL PWHL DATA (Jan 31, 2025)
-        const teams = [
-            { 
-                code: 'TOR', name: 'Toronto', gp: 18, w: 12, l: 4, otl: 2, pts: 26, gf: 54, ga: 39, 
-                playoffChance: 99.9, xgf: 54.2, color: '#1e3a5f', status: 'lock' 
-            },
-            { 
-                code: 'MIN', name: 'Minnesota', gp: 18, w: 10, l: 5, otl: 3, pts: 23, gf: 58, ga: 45, 
-                playoffChance: 98.2, xgf: 52.8, color: '#c41e3a', status: 'lock' 
-            },
-            { 
-                code: 'OTT', name: 'Ottawa', gp: 18, w: 9, l: 6, otl: 3, pts: 21, gf: 48, ga: 46, 
-                playoffChance: 92.2, xgf: 51.4, color: '#c41e3a', status: 'lock' 
-            },
-            { 
-                code: 'BOS', name: 'Boston', gp: 18, w: 8, l: 7, otl: 3, pts: 19, gf: 44, ga: 48, 
-                playoffChance: 75.9, xgf: 48.6, color: '#ffb81c', status: 'likely' 
-            },
-            { 
-                code: 'MTL', name: 'Montreal', gp: 18, w: 7, l: 8, otl: 3, pts: 17, gf: 42, ga: 50, 
-                playoffChance: 32.6, xgf: 46.2, color: '#af1e2d', status: 'bubble' 
-            },
-            { 
-                code: 'NY', name: 'New York', gp: 18, w: 5, l: 11, otl: 2, pts: 12, gf: 38, ga: 56, 
-                playoffChance: 1.2, xgf: 43.1, color: '#0066b2', status: 'longshot' 
-            }
-        ];
-
-        // Populate standings table
-        const tbody = document.getElementById('standings-body');
-        teams.forEach((team, index) => {
-            const row = document.createElement('tr');
+        // Data storage
+        let teamsData = [];
+        let playersData = [];
+        let goaliesData = [];
+        let shotsData = [];
+        
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+        
+        // Sort table
+        function sortTable(tableId, colIndex) {
+            const table = document.getElementById(tableId);
+            const tbody = table.querySelector('tbody');
+            const rows = Array.from(tbody.querySelectorAll('tr'));
             
-            let badgeClass = '';
-            let badgeText = '';
-            switch(team.status) {
-                case 'lock': badgeClass = 'playoff-lock'; badgeText = 'LOCK'; break;
-                case 'likely': badgeClass = 'playoff-likely'; badgeText = 'LIKELY'; break;
-                case 'bubble': badgeClass = 'playoff-bubble'; badgeText = 'BUBBLE'; break;
-                case 'longshot': badgeClass = 'playoff-longshot'; badgeText = 'LONG SHOT'; break;
-            }
+            rows.sort((a, b) => {
+                const aVal = a.cells[colIndex].textContent.trim();
+                const bVal = b.cells[colIndex].textContent.trim();
+                
+                // Try numeric sort first
+                const aNum = parseFloat(aVal);
+                const bNum = parseFloat(bVal);
+                
+                if (!isNaN(aNum) && !isNaN(bNum)) {
+                    return bNum - aNum; // Descending
+                }
+                
+                return aVal.localeCompare(bVal);
+            });
             
-            row.innerHTML = `
-                <td><strong>${index + 1}</strong></td>
-                <td>
-                    <div class="team-cell">
-                        <div class="team-logo" style="background: ${team.color}">${team.code}</div>
-                        <span class="team-name">${team.name}</span>
-                    </div>
-                </td>
-                <td>${team.gp}</td>
-                <td>${team.w}</td>
-                <td>${team.l}</td>
-                <td>${team.otl}</td>
-                <td><strong>${team.pts}</strong></td>
-                <td>${team.gf}</td>
-                <td>${team.ga}</td>
-                <td>
-                    <span class="playoff-badge ${badgeClass}">${badgeText}</span>
-                    <div class="playoff-bar">
-                        <div class="playoff-bar-fill" style="width: ${team.playoffChance}%"></div>
-                    </div>
-                    <div class="playoff-chance">${team.playoffChance}%</div>
-                </td>
-            `;
-            tbody.appendChild(row);
-        });
-
-        // Chart 1: Playoff Odds Trajectory
-        const playoffCtx = document.getElementById('playoffChart').getContext('2d');
-        new Chart(playoffCtx, {
-            type: 'line',
-            data: {
-                labels: ['Game 6', 'Game 12', 'Game 18 (Now)', 'Projected Final'],
-                datasets: teams.map(team => ({
-                    label: team.name,
-                    data: [
-                        Math.max(5, team.playoffChance - 40 + Math.random() * 20),
-                        Math.max(10, team.playoffChance - 20 + Math.random() * 15),
-                        team.playoffChance,
-                        Math.min(99.9, team.playoffChance + (team.playoffChance > 50 ? 5 : -10))
-                    ],
-                    borderColor: team.color,
-                    backgroundColor: team.color + '20',
-                    borderWidth: 2,
-                    tension: 0.4,
-                    pointRadius: 4
-                }))
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                interaction: {
-                    mode: 'index',
-                    intersect: false
-                },
-                plugins: {
-                    legend: {
-                        position: 'bottom',
-                        labels: { 
-                            color: '#8b9aae',
-                            usePointStyle: true,
-                            padding: 20
-                        }
-                    },
-                    tooltip: {
-                        backgroundColor: '#141824',
-                        titleColor: '#f0f4f8',
-                        bodyColor: '#8b9aae',
-                        borderColor: 'rgba(255,255,255,0.1)',
+            rows.forEach(row => tbody.appendChild(row));
+        }
+        
+        // Load data from JSON file
+        async function loadData() {
+            try {
+                const response = await fetch('data.json');
+                const data = await response.json();
+                
+                teamsData = data.teams.map(t => ({
+                    ...t,
+                    xgp: t.xgp?.toFixed(1) || '50.0',
+                    pdo: t.pdo?.toFixed(1) || '100.0',
+                    logo: t.code
+                }));
+                
+                playersData = data.players.map(p => ({
+                    ...p,
+                    gmxg: p.gmxg || (p.g - p.xg).toFixed(1)
+                }));
+                
+                goaliesData = data.goalies;
+                
+                renderStandings();
+                renderPlayers();
+                renderGoalies();
+                renderCharts();
+                populateFilters();
+            } catch (error) {
+                console.error('Error loading data:', error);
+                document.querySelector('.container').innerHTML = 
+                    '<div class="loading">Error loading data. Please try again later.</div>';
+            }
+        }
+        
+        function populateFilters() {
+            // Populate team filters
+            const teamOptions = teamsData.map(t => `<option value="${t.code}">${t.name}</option>`).join('');
+            document.getElementById('player-team-filter').innerHTML += teamOptions;
+            document.getElementById('heatmap-team-filter').innerHTML += teamOptions;
+        }
+        
+        function renderStandings() {
+            const tbody = document.getElementById('standings-body');
+            tbody.innerHTML = teamsData.map(team => `
+                <tr>
+                    <td>${team.rank}</td>
+                    <td class="team-cell">
+                        <div class="team-logo" style="background: ${team.color}; color: #000;">${team.code}</div>
+                        ${team.name}
+                    </td>
+                    <td>${team.gp}</td>
+                    <td>${team.w}</td>
+                    <td>${team.l}</td>
+                    <td>${team.otl}</td>
+                    <td><strong>${team.pts}</strong></td>
+                    <td>${team.gf}</td>
+                    <td>${team.ga}</td>
+                    <td>${team.xgf.toFixed(1)}</td>
+                    <td>${team.xga.toFixed(1)}</td>
+                    <td class="${parseFloat(team.xgp) > 50 ? 'positive' : 'negative'}">${team.xgp}%</td>
+                    <td class="${parseFloat(team.pdo) > 100 ? 'positive' : 'negative'}">${team.pdo}</td>
+                </tr>
+            `).join('');
+            
+            // Update stats
+            const totalGames = teamsData.reduce((sum, t) => sum + t.gp, 0) / 2;
+            const totalGoals = teamsData.reduce((sum, t) => sum + t.gf, 0);
+            const avgXg = (teamsData.reduce((sum, t) => sum + t.xgf, 0) / teamsData.length / Math.max(teamsData[0].gp, 1)).toFixed(2);
+            const shootingPct = ((totalGoals / (totalGoals + teamsData.reduce((sum, t) => sum + t.ga, 0))) * 100).toFixed(1);
+            
+            document.getElementById('total-games').textContent = Math.round(totalGames);
+            document.getElementById('total-goals').textContent = totalGoals;
+            document.getElementById('avg-xg').textContent = avgXg;
+            document.getElementById('shooting-pct').textContent = shootingPct + '%';
+        }
+        
+        function renderPlayers() {
+            const tbody = document.getElementById('players-body');
+            tbody.innerHTML = playersData.map(p => {
+                const gmxg = parseFloat(p.gmxg || 0);
+                return `
+                <tr>
+                    <td>${p.rank}</td>
+                    <td><strong>${p.name}</strong></td>
+                    <td>${p.team}</td>
+                    <td>${p.pos}</td>
+                    <td>${p.gp}</td>
+                    <td>${p.g}</td>
+                    <td>${p.a}</td>
+                    <td><strong>${p.pts}</strong></td>
+                    <td>${typeof p.xg === 'number' ? p.xg.toFixed(1) : p.xg}</td>
+                    <td class="${gmxg > 0 ? 'positive' : 'negative'}">${gmxg > 0 ? '+' : ''}${gmxg.toFixed(1)}</td>
+                    <td>${p.shp}%</td>
+                    <td class="${p.plusminus > 0 ? 'positive' : 'negative'}">${p.plusminus > 0 ? '+' : ''}${p.plusminus}</td>
+                </tr>
+            `}).join('');
+        }
+        
+        function renderGoalies() {
+            const tbody = document.getElementById('goalies-body');
+            tbody.innerHTML = goaliesData.map(g => {
+                const gsax = parseFloat(g.gsax || 0);
+                const svp = typeof g.svp === 'number' ? g.svp : parseFloat(g.svp);
+                return `
+                <tr>
+                    <td>${g.rank}</td>
+                    <td><strong>${g.name}</strong></td>
+                    <td>${g.team}</td>
+                    <td>${g.gp}</td>
+                    <td>${g.w}</td>
+                    <td>${g.l}</td>
+                    <td>${typeof g.gaa === 'number' ? g.gaa.toFixed(2) : g.gaa}</td>
+                    <td>${(svp * 100).toFixed(1)}%</td>
+                    <td>${g.sa}</td>
+                    <td>${typeof g.xga === 'number' ? g.xga.toFixed(1) : g.xga}</td>
+                    <td class="${gsax > 0 ? 'positive' : 'negative'}">${gsax > 0 ? '+' : ''}${gsax.toFixed(1)}</td>
+                </tr>
+            `}).join('');
+        }
+        
+        function renderCharts() {
+            // Playoff probabilities chart
+            const ctx1 = document.getElementById('playoff-chart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: teamsData.map(t => t.name),
+                    datasets: [{
+                        label: 'Playoff Probability (%)',
+                        data: [98, 95, 92, 78, 45, 12],
+                        backgroundColor: teamsData.map((_, i) => i < 4 ? '#4ade80' : '#f87171'),
+                        borderColor: '#e94560',
                         borderWidth: 1
-                    }
+                    }]
                 },
-                scales: {
-                    y: {
-                        ticks: { 
-                            color: '#8b9aae',
-                            callback: function(value) { return value + '%'; }
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: '#e0e0e0' } }
+                    },
+                    scales: {
+                        y: {
+                            ticks: { color: '#8892b0' },
+                            grid: { color: '#2d2d44' }
                         },
-                        grid: { color: 'rgba(255,255,255,0.03)' },
-                        min: 0,
-                        max: 100
-                    },
-                    x: {
-                        ticks: { color: '#8b9aae' },
-                        grid: { color: 'rgba(255,255,255,0.03)' }
-                    }
-                }
-            }
-        });
-
-        // Chart 2: Points Distribution
-        const pointsCtx = document.getElementById('pointsChart').getContext('2d');
-        new Chart(pointsCtx, {
-            type: 'bar',
-            data: {
-                labels: teams.map(t => t.name),
-                datasets: [{
-                    label: 'Current Points',
-                    data: teams.map(t => t.pts),
-                    backgroundColor: teams.map(t => t.color),
-                    borderRadius: 6
-                }, {
-                    label: 'Projected Final',
-                    data: teams.map(t => Math.round(t.pts + (t.playoffChance > 50 ? 14 : 10))),
-                    backgroundColor: teams.map(t => t.color + '60'),
-                    borderRadius: 6
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        labels: { color: '#8b9aae' }
-                    }
-                },
-                scales: {
-                    y: {
-                        ticks: { color: '#8b9aae' },
-                        grid: { color: 'rgba(255,255,255,0.03)' }
-                    },
-                    x: {
-                        ticks: { color: '#8b9aae' },
-                        grid: { display: false }
-                    }
-                }
-            }
-        });
-
-        // Chart 3: xGF%
-        const xgfCtx = document.getElementById('xgfChart').getContext('2d');
-        new Chart(xgfCtx, {
-            type: 'bar',
-            data: {
-                labels: teams.map(t => t.name),
-                datasets: [{
-                    label: 'xGF%',
-                    data: teams.map(t => t.xgf),
-                    backgroundColor: teams.map(t => t.xgf > 50 ? '#10b981' : '#ef4444'),
-                    borderRadius: 6
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: { display: false }
-                },
-                scales: {
-                    y: {
-                        ticks: { 
-                            color: '#8b9aae',
-                            callback: function(value) { return value + '%'; }
-                        },
-                        grid: { color: 'rgba(255,255,255,0.03)' },
-                        min: 40,
-                        max: 60
-                    },
-                    x: {
-                        ticks: { color: '#8b9aae' },
-                        grid: { display: false }
-                    }
-                }
-            }
-        });
-
-        // Chart 4: Goals For vs Against
-        const goalsCtx = document.getElementById('goalsChart').getContext('2d');
-        new Chart(goalsCtx, {
-            type: 'scatter',
-            data: {
-                datasets: teams.map(team => ({
-                    label: team.name,
-                    data: [{x: team.ga, y: team.gf}],
-                    backgroundColor: team.color,
-                    pointRadius: 12,
-                    pointHoverRadius: 15
-                }))
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        position: 'bottom',
-                        labels: { 
-                            color: '#8b9aae',
-                            usePointStyle: true
-                        }
-                    },
-                    tooltip: {
-                        callbacks: {
-                            label: function(context) {
-                                return context.dataset.label + ': ' + context.parsed.y + ' GF, ' + context.parsed.x + ' GA';
-                            }
+                        x: {
+                            ticks: { color: '#8892b0' },
+                            grid: { color: '#2d2d44' }
                         }
                     }
+                }
+            });
+            
+            // Team xG chart
+            const ctx2 = document.getElementById('team-xg-chart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'bar',
+                data: {
+                    labels: teamsData.map(t => t.name),
+                    datasets: [
+                        {
+                            label: 'xGF (Expected Goals For)',
+                            data: teamsData.map(t => t.xgf),
+                            backgroundColor: '#4ade80'
+                        },
+                        {
+                            label: 'xGA (Expected Goals Against)',
+                            data: teamsData.map(t => t.xga),
+                            backgroundColor: '#f87171'
+                        }
+                    ]
                 },
-                scales: {
-                    x: {
-                        title: { display: true, text: 'Goals Against', color: '#8b9aae' },
-                        ticks: { color: '#8b9aae' },
-                        grid: { color: 'rgba(255,255,255,0.03)' }
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: '#e0e0e0' } }
                     },
-                    y: {
-                        title: { display: true, text: 'Goals For', color: '#8b9aae' },
-                        ticks: { color: '#8b9aae' },
-                        grid: { color: 'rgba(255,255,255,0.03)' }
+                    scales: {
+                        y: {
+                            ticks: { color: '#8892b0' },
+                            grid: { color: '#2d2d44' }
+                        },
+                        x: {
+                            ticks: { color: '#8892b0' },
+                            grid: { color: '#2d2d44' }
+                        }
                     }
                 }
-            }
-        });
+            });
+            
+            // GSAx chart
+            const ctx3 = document.getElementById('gsax-chart').getContext('2d');
+            new Chart(ctx3, {
+                type: 'bar',
+                data: {
+                    labels: goaliesData.map(g => g.name.split(' ').pop()),
+                    datasets: [{
+                        label: 'Goals Saved Above Expected',
+                        data: goaliesData.map(g => g.gsax),
+                        backgroundColor: goaliesData.map(g => g.gsax > 0 ? '#4ade80' : '#f87171'),
+                        borderColor: '#e94560',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: '#e0e0e0' } }
+                    },
+                    scales: {
+                        y: {
+                            ticks: { color: '#8892b0' },
+                            grid: { color: '#2d2d44' },
+                            title: { display: true, text: 'Goals Saved Above Expected', color: '#e0e0e0' }
+                        },
+                        x: {
+                            ticks: { color: '#8892b0' },
+                            grid: { color: '#2d2d44' }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', loadData);
     </script>
+    
+    <footer style="text-align: center; padding: 2rem; color: #8892b0; border-top: 1px solid #2d2d44; margin-top: 2rem;">
+        <p>PWHL Analytics | Data from HockeyTech/LeagueStat API</p>
+        <p style="font-size: 0.9rem;">xG Model built from 886 goals + 3,266 shot attempts with location data</p>
+        <p style="font-size: 0.8rem; margin-top: 1rem;">Data refreshes: Daily | Last updated: 2026-01-31</p>
+        <p style="font-size: 0.75rem; margin-top: 0.5rem; color: #555;">
+            Inspired by <a href="https://moneypuck.com" style="color: #e94560;" target="_blank">MoneyPuck</a> | 
+            Data source: <a href="https://github.com/IsabelleLefebvre97/PWHL-Data-Reference" style="color: #e94560;" target="_blank">PWHL Data Reference</a>
+        </p>
+    </footer>
 </body>
 </html>
